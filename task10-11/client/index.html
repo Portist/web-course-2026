@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Zen-Money</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 class="brand">Zen-Money</h1>
+      <button id="theme-toggle" class="button button--quiet" type="button" aria-pressed="false">Тёмная тема</button>
+    </header>
+
+    <div id="notice" class="notice" aria-live="polite" hidden></div>
+
+    <main class="layout">
+      <section class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="visually-hidden">Сводка по выбранным операциям</h2>
+        <dl class="summary__list">
+          <div class="summary__item summary__item--balance">
+            <dt>Баланс</dt>
+            <dd id="summary-balance">0,00 Br</dd>
+          </div>
+          <div class="summary__item summary__item--income">
+            <dt>Доходы</dt>
+            <dd id="summary-income">0,00 Br</dd>
+          </div>
+          <div class="summary__item summary__item--expense">
+            <dt>Расходы</dt>
+            <dd id="summary-expense">0,00 Br</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="sidebar">
+        <section class="panel" aria-labelledby="transaction-form-title">
+          <h2 id="transaction-form-title" class="panel__title">Новая операция</h2>
+          <form id="transaction-form" class="stack" novalidate>
+            <fieldset class="type-switch">
+              <legend class="visually-hidden">Тип операции</legend>
+              <label class="type-switch__option">
+                <input type="radio" name="type" value="expense" checked />
+                <span>Расход</span>
+              </label>
+              <label class="type-switch__option">
+                <input type="radio" name="type" value="income" />
+                <span>Доход</span>
+              </label>
+            </fieldset>
+
+            <label class="field-label" for="amount">Сумма, BYN</label>
+            <input id="amount" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" />
+
+            <label class="field-label" for="category">Категория</label>
+            <select id="category" class="field"></select>
+
+            <label class="field-label" for="date">Дата</label>
+            <input id="date" class="field" type="date" />
+
+            <label class="field-label" for="comment">Комментарий</label>
+            <input id="comment" class="field" type="text" maxlength="200" placeholder="Необязательно" />
+
+            <p id="transaction-form-error" class="form-message form-message--error" role="alert" hidden></p>
+
+            <div class="form-actions">
+              <button id="transaction-submit" class="button button--primary" type="submit">Добавить операцию</button>
+              <button id="cancel-edit" class="button" type="button" hidden>Отмена</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="category-form-title">
+          <h2 id="category-form-title" class="panel__title">Своя категория</h2>
+          <form id="category-form" class="category-form" novalidate>
+            <label class="visually-hidden" for="category-name">Название категории</label>
+            <input id="category-name" class="field category-form__name" type="text" maxlength="50" placeholder="Например, «Кафе»" />
+            <label class="visually-hidden" for="category-type">Тип категории</label>
+            <select id="category-type" class="field">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+            <button class="button" type="submit">Создать</button>
+            <p id="category-form-message" class="form-message category-form__message" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="operations" aria-labelledby="operations-title">
+        <h2 id="operations-title" class="panel__title">Операции</h2>
+        <form id="filters-form" class="filters" novalidate>
+          <label class="filters__field">
+            <span class="field-label">Тип</span>
+            <select id="filter-type" class="field">
+              <option value="">Все</option>
+              <option value="income">Доходы</option>
+              <option value="expense">Расходы</option>
+            </select>
+          </label>
+          <label class="filters__field">
+            <span class="field-label">Категория</span>
+            <select id="filter-category" class="field"></select>
+          </label>
+          <label class="filters__field">
+            <span class="field-label">С даты</span>
+            <input id="filter-from" class="field" type="date" />
+          </label>
+          <label class="filters__field">
+            <span class="field-label">По дату</span>
+            <input id="filter-to" class="field" type="date" />
+          </label>
+          <button id="filters-reset" class="button filters__reset" type="button">Сбросить</button>
+        </form>
+        <p id="transactions-status" class="list-status" hidden></p>
+        <ul id="transactions-list" class="transactions"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
