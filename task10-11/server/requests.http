@@ -1,0 +1,81 @@
+GET http://localhost:3001/categories
+
+###
+POST http://localhost:3001/categories
+Content-Type: application/json
+
+{
+  "name": "Кафе",
+  "type": "expense"
+}
+
+###
+POST http://localhost:3001/transactions
+Content-Type: application/json
+
+{
+  "amount": 85000,
+  "category_id": 3,
+  "date": "2026-11-05",
+  "comment": "Зарплата за ноябрь"
+}
+
+###
+POST http://localhost:3001/transactions
+Content-Type: application/json
+
+{
+  "amount": 1250.5,
+  "category_id": 1,
+  "date": "2026-11-20",
+  "comment": "Продукты"
+}
+
+###
+GET http://localhost:3001/transactions
+
+###
+GET http://localhost:3001/transactions?type=expense&from=2026-11-01&to=2026-11-30
+
+###
+GET http://localhost:3001/transactions?category_id=1
+
+###
+PUT http://localhost:3001/transactions/2
+Content-Type: application/json
+
+{
+  "amount": 1400,
+  "category_id": 1,
+  "date": "2026-11-21",
+  "comment": "Продукты на неделю"
+}
+
+###
+DELETE http://localhost:3001/transactions/2
+
+###
+POST http://localhost:3001/transactions
+Content-Type: application/json
+
+{
+  "amount": -100,
+  "category_id": 1,
+  "date": "2026-11-20"
+}
+
+###
+POST http://localhost:3001/transactions
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "category_id": 999,
+  "date": "2026-11-20"
+}
+
+###
+DELETE http://localhost:3001/transactions/999
+
+###
+GET http://localhost:3001/transactions?type=abc
