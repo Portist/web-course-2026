@@ -1,0 +1,64 @@
+name: Deploy React labs to GitHub Pages
+
+on:
+  push:
+    branches: [main, task8]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout task9 (main)
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: task9-src
+
+      - name: Checkout task8
+        uses: actions/checkout@v5
+        with:
+          ref: task8
+          path: task8-src
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build task9
+        working-directory: task9-src/task8-9
+        run: |
+          npm ci
+          npx vite build --base=./ --outDir ../../site/task9
+
+      - name: Build task8
+        working-directory: task8-src/task8-9
+        run: |
+          npm ci
+          npx vite build --base=./ --outDir ../../site/task8
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
