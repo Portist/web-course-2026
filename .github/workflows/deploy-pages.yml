@@ -1,4 +1,4 @@
-name: Deploy React labs to GitHub Pages
+name: Deploy labs to GitHub Pages
 
 on:
   push:
@@ -46,6 +46,12 @@ jobs:
         run: |
           npm ci
           npx vite build --base=./ --outDir ../../site/task8
+
+      - name: Copy Zen-Money client
+        run: |
+          mkdir -p site/task10-11
+          cp -r task9-src/task10-11/client/. site/task10-11/
+          rm -f site/task10-11/package.json site/task10-11/package-lock.json
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
