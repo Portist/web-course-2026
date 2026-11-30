@@ -1,6 +1,6 @@
-import { useId } from 'react'
+import { memo, useId } from 'react'
 
-export default function Filters({ filters, activeFilterId, onFilterChange, search, onSearchChange }) {
+function Filters({ filters, activeFilterId, onFilterChange, search, onSearchChange }) {
   const searchId = useId()
 
   return (
@@ -32,3 +32,5 @@ export default function Filters({ filters, activeFilterId, onFilterChange, searc
     </div>
   )
 }
+
+export default memo(Filters)

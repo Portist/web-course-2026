@@ -1,7 +1,7 @@
-import { useId, useState } from 'react'
+import { memo, useId, useState } from 'react'
 import { isValidTitle } from '../model/todo.js'
 
-export default function TodoForm({ onAdd }) {
+function TodoForm({ onAdd }) {
   const [title, setTitle] = useState('')
   const [isCompleted, setIsCompleted] = useState(false)
   const titleId = useId()
@@ -48,3 +48,5 @@ export default function TodoForm({ onAdd }) {
     </form>
   )
 }
+
+export default memo(TodoForm)

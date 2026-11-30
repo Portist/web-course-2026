@@ -15,8 +15,23 @@ export function createTodo(title, completed = false, createdAt = Date.now()) {
   }
 }
 
+export function isTodo(value) {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    typeof value.completed === 'boolean' &&
+    typeof value.createdAt === 'number'
+  )
+}
+
 export function addTodo(todos, todo) {
   return [todo, ...todos]
+}
+
+export function addTodos(todos, newTodos) {
+  return [...newTodos, ...todos]
 }
 
 export function toggleTodo(todos, id) {

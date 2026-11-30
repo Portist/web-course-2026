@@ -321,3 +321,27 @@ select {
     flex-basis: 100%;
   }
 }
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort__label {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.sample-import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sample-import__message {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}

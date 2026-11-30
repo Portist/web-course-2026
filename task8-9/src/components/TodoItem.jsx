@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { isValidTitle } from '../model/todo.js'
 import { formatDateTime } from '../utils/date.js'
 
-export default function TodoItem({ todo, onToggle, onDelete, onRename }) {
+function TodoItem({ todo, onToggle, onDelete, onRename }) {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState('')
 
@@ -80,3 +80,5 @@ export default function TodoItem({ todo, onToggle, onDelete, onRename }) {
     </li>
   )
 }
+
+export default memo(TodoItem)

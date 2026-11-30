@@ -1,6 +1,7 @@
 # Лабораторная работа №8–9. Todo-list на React
 
 Часть 1 (занятие 8): компоненты, props, состояние.
+Часть 2 (занятие 9): сортировка, useEffect и localStorage, мемоизация, загрузка примеров с jsonplaceholder.
 
 ## Запуск
 
@@ -15,17 +16,24 @@ npm run dev
 
 ```
 src/
-  main.jsx            точка входа
-  App.jsx             контроллер: состояние задач и обработчики
-  model/              модель: чистые функции работы с задачами и фильтры
-  components/         представление: TodoForm, Filters, Stats, TodoList, TodoItem
-  utils/date.js       работа с датами
+  main.jsx                  точка входа
+  App.jsx                   контроллер: состояние, обработчики, связь слоёв
+  model/                    модель: чистые функции задач, фильтры, сортировки
+  services/                 сервисы: localStorage и запрос к jsonplaceholder
+  components/               представление: TodoForm, Filters, SortSelect, Stats, TodoList, TodoItem, SampleImport
+  utils/date.js             работа с датами
 ```
 
-## Как добавить новый фильтр
+## Как добавить фильтр или сортировку
 
-Добавить один объект в массив `FILTERS` в `src/model/filters.js`:
+Фильтр: добавить объект в массив `FILTERS` в `src/model/filters.js`.
 
 ```js
 { id: 'long', label: 'Длинные', matches: (todo) => todo.title.length > 30 }
+```
+
+Сортировка: добавить объект в массив `SORTS` в `src/model/sorts.js`.
+
+```js
+{ id: 'status', label: 'Сначала активные', compare: (first, second) => Number(first.completed) - Number(second.completed) }
 ```

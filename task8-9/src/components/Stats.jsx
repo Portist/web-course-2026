@@ -1,4 +1,6 @@
-export default function Stats({ total, active, completed }) {
+import { memo } from 'react'
+
+function Stats({ total, active, completed }) {
   return (
     <dl className="stats">
       <div className="stats__item">
@@ -16,3 +18,5 @@ export default function Stats({ total, active, completed }) {
     </dl>
   )
 }
+
+export default memo(Stats)
