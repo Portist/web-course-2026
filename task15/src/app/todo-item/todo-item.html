@@ -1,0 +1,29 @@
+<div class="item" [class.item--done]="todo().completed">
+  <input
+    class="item__check"
+    type="checkbox"
+    [checked]="todo().completed"
+    [attr.aria-label]="todo().completed ? 'Отметить как невыполненную' : 'Отметить как выполненную'"
+    (change)="toggled.emit(todo().id)"
+  />
+
+  <div class="item__body" *ngIf="!isEditing; else editForm" (dblclick)="startEditing()">
+    <span class="item__title">{{ todo().title }}</span>
+    <time class="item__date">{{ todo().createdAt | date: 'dd.MM.yyyy HH:mm' }}</time>
+  </div>
+
+  <div class="item__actions" *ngIf="!isEditing">
+    <button class="button button--ghost" type="button" (click)="startEditing()">Изменить</button>
+    <button class="button button--danger" type="button" (click)="removed.emit(todo().id)">Удалить</button>
+  </div>
+
+  <ng-template #editForm>
+    <form class="item__edit" (ngSubmit)="save()" (keydown.escape)="cancel()" novalidate>
+      <label class="visually-hidden" [attr.for]="'edit-' + todo().id">Новый текст задачи</label>
+      <input [id]="'edit-' + todo().id" class="field item__edit-input" name="draft" type="text" [(ngModel)]="draft" />
+      <button class="button button--primary" type="submit">Сохранить</button>
+      <button class="button" type="button" (click)="cancel()">Отмена</button>
+      <p class="form-error item__error" role="alert" *ngIf="error">{{ error }}</p>
+    </form>
+  </ng-template>
+</div>

@@ -27,29 +27,25 @@
 
   <p class="form-error" role="alert" *ngIf="error">{{ error }}</p>
 
-  <div class="filters" role="group" aria-label="Фильтр задач">
-    <button
-      *ngFor="let filter of filters"
-      class="chip"
-      type="button"
-      [attr.aria-pressed]="filter.id === filterId"
-      (click)="setFilter(filter.id)"
-    >
-      {{ filter.label }}
-    </button>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Фильтр задач">
+      <button
+        *ngFor="let filter of filters"
+        class="chip"
+        type="button"
+        [attr.aria-pressed]="filter.id === filterId"
+        (click)="setFilter(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    </div>
+    <label class="visually-hidden" for="search">Поиск по задачам</label>
+    <input id="search" class="field toolbar__search" type="search" placeholder="Поиск по тексту" [(ngModel)]="search" />
   </div>
 
   <ul class="todo-list" *ngIf="visibleTodos.length > 0; else emptyList">
-    <li *ngFor="let todo of visibleTodos; trackBy: trackById" class="item" [class.item--done]="todo.completed">
-      <input
-        class="item__check"
-        type="checkbox"
-        [checked]="todo.completed"
-        [attr.aria-label]="todo.completed ? 'Отметить как невыполненную' : 'Отметить как выполненную'"
-        (change)="toggle(todo.id)"
-      />
-      <span class="item__title">{{ todo.title }}</span>
-      <button class="button button--danger" type="button" (click)="remove(todo.id)">Удалить</button>
+    <li *ngFor="let todo of visibleTodos; trackBy: trackById">
+      <app-todo-item [todo]="todo" (toggled)="toggle($event)" (removed)="remove($event)" (renamed)="rename($event)" />
     </li>
   </ul>
 

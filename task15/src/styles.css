@@ -165,6 +165,17 @@ select {
   color: var(--danger);
 }
 
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolbar__search {
+  flex: 1 1 180px;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -210,7 +221,7 @@ select {
   padding: 12px 16px;
 }
 
-.item + .item {
+.todo-list li + li {
   border-top: 1px solid var(--line);
 }
 
@@ -223,15 +234,47 @@ select {
   cursor: pointer;
 }
 
-.item__title {
+.item__body {
   flex: 1 1 0;
   min-width: 0;
+  display: grid;
+}
+
+.item__title {
   overflow-wrap: anywhere;
 }
 
 .item--done .item__title {
   color: var(--muted);
   text-decoration: line-through;
+}
+
+.item__date {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.item__actions {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.item__edit {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.item__edit-input {
+  flex: 1 1 160px;
+}
+
+.item__error {
+  flex-basis: 100%;
+  margin: 0;
 }
 
 @media (max-width: 560px) {
@@ -245,5 +288,14 @@ select {
 
   .todo-form__title {
     grid-column: 1 / -1;
+  }
+
+  .item {
+    flex-wrap: wrap;
+  }
+
+  .item__actions {
+    width: 100%;
+    justify-content: flex-end;
   }
 }

@@ -37,3 +37,16 @@ export function validateTitle(title: string): string | null {
   }
   return null;
 }
+
+export function isTodo(value: unknown): value is Todo {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const todo = value as Record<string, unknown>;
+  return (
+    typeof todo['id'] === 'string' &&
+    typeof todo['title'] === 'string' &&
+    typeof todo['completed'] === 'boolean' &&
+    typeof todo['createdAt'] === 'number'
+  );
+}

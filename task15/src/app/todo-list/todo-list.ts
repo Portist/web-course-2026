@@ -2,11 +2,12 @@ import { NgFor, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TODO_FILTERS, Todo, TodoFilterId, TodoStats, validateTitle } from '../todo.model';
+import { TodoItem, TodoRename } from '../todo-item/todo-item';
 import { TodoService } from '../todo.service';
 
 @Component({
   selector: 'app-todo-list',
-  imports: [FormsModule, NgFor, NgIf],
+  imports: [FormsModule, NgFor, NgIf, TodoItem],
   templateUrl: './todo-list.html',
 })
 export class TodoList {
@@ -14,12 +15,13 @@ export class TodoList {
   newTitle = '';
   newCompleted = false;
   filterId: TodoFilterId = 'all';
+  search = '';
   error = '';
 
   constructor(private readonly todoService: TodoService) {}
 
   get visibleTodos(): Todo[] {
-    return this.todoService.getVisible(this.filterId);
+    return this.todoService.getVisible(this.filterId, this.search);
   }
 
   get stats(): TodoStats {
@@ -44,6 +46,10 @@ export class TodoList {
 
   toggle(id: string): void {
     this.todoService.toggle(id);
+  }
+
+  rename({ id, title }: TodoRename): void {
+    this.todoService.rename(id, title);
   }
 
   remove(id: string): void {
