@@ -42,6 +42,7 @@ src/
 
 ```bash
 npm test
+npm run test:coverage
 ```
 
-Тесты написаны на Vitest и лежат рядом с тестируемыми файлами (`*.test.js`). Юнит-тесты проверяют чистую логику модели: `filterTodos`, `sortTodos` и функции работы с задачами из `todo.js`. Подробности — в `task14/README.md`.
+Тесты написаны на Vitest и React Testing Library и лежат рядом с тестируемыми файлами (`*.test.js`, `*.test.jsx`): юнит-тесты логики в `src/model/`, тесты компонентов в `src/components/` и сценарии всего приложения в `src/App.test.jsx`. Подробности и покрытие — в `task14/README.md`.
