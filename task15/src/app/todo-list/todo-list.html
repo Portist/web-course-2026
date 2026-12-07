@@ -1,0 +1,59 @@
+<section class="todo" aria-labelledby="todo-title">
+  <header class="todo__header">
+    <h1 id="todo-title" class="todo__title">Задачи</h1>
+    <p class="stats">
+      Всего: <b>{{ stats.total }}</b>, Осталось: <b>{{ stats.active }}</b>, Выполнено: <b>{{ stats.completed }}</b>
+    </p>
+  </header>
+
+  <form class="todo-form" (ngSubmit)="add()" novalidate>
+    <label class="visually-hidden" for="new-title">Текст задачи</label>
+    <input
+      id="new-title"
+      class="field todo-form__title"
+      name="title"
+      type="text"
+      placeholder="Что нужно сделать?"
+      autocomplete="off"
+      [(ngModel)]="newTitle"
+    />
+    <label class="visually-hidden" for="new-status">Статус новой задачи</label>
+    <select id="new-status" class="field todo-form__status" name="completed" [(ngModel)]="newCompleted">
+      <option [ngValue]="false">Невыполненная</option>
+      <option [ngValue]="true">Выполненная</option>
+    </select>
+    <button class="button button--primary" type="submit">Добавить</button>
+  </form>
+
+  <p class="form-error" role="alert" *ngIf="error">{{ error }}</p>
+
+  <div class="filters" role="group" aria-label="Фильтр задач">
+    <button
+      *ngFor="let filter of filters"
+      class="chip"
+      type="button"
+      [attr.aria-pressed]="filter.id === filterId"
+      (click)="setFilter(filter.id)"
+    >
+      {{ filter.label }}
+    </button>
+  </div>
+
+  <ul class="todo-list" *ngIf="visibleTodos.length > 0; else emptyList">
+    <li *ngFor="let todo of visibleTodos; trackBy: trackById" class="item" [class.item--done]="todo.completed">
+      <input
+        class="item__check"
+        type="checkbox"
+        [checked]="todo.completed"
+        [attr.aria-label]="todo.completed ? 'Отметить как невыполненную' : 'Отметить как выполненную'"
+        (change)="toggle(todo.id)"
+      />
+      <span class="item__title">{{ todo.title }}</span>
+      <button class="button button--danger" type="button" (click)="remove(todo.id)">Удалить</button>
+    </li>
+  </ul>
+
+  <ng-template #emptyList>
+    <p class="empty">{{ emptyText }}</p>
+  </ng-template>
+</section>
