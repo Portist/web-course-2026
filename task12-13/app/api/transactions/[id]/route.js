@@ -9,6 +9,22 @@ function notFound(id) {
   return jsonError(404, `Операция с id ${id} не найдена`)
 }
 
+export async function GET(request, { params }) {
+  try {
+    const id = parseId((await params).id)
+    if (id === null) {
+      return jsonError(400, INVALID_ID_MESSAGE)
+    }
+    const transaction = findTransactionById(id)
+    if (!transaction) {
+      return notFound(id)
+    }
+    return Response.json(transaction)
+  } catch (error) {
+    return serverError(error)
+  }
+}
+
 export async function PUT(request, { params }) {
   try {
     const id = parseId((await params).id)

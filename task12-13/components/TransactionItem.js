@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import TransactionForm from '@/components/TransactionForm'
 import { TYPE_LABELS } from '@/lib/client/finance'
 import { formatDate, formatSignedMoney } from '@/lib/client/format'
@@ -20,7 +21,9 @@ export default function TransactionItem({ transaction, categories, isEditing, on
   return (
     <li className={`transaction transaction--${transaction.type}`}>
       <div className="transaction__main">
-        <span className="transaction__category">{transaction.category_name}</span>
+        <Link className="transaction__category" href={`/transaction/${transaction.id}`}>
+          {transaction.category_name}
+        </Link>
         {transaction.comment && <span className="transaction__comment">{transaction.comment}</span>}
       </div>
       <time className="transaction__date" dateTime={transaction.date}>

@@ -57,6 +57,10 @@ export function getTransactions(filters) {
   return request(`/transactions${buildQuery(filters)}`)
 }
 
+export function getTransaction(id) {
+  return request(`/transactions/${encodeURIComponent(id)}`)
+}
+
 export function createTransaction(transaction) {
   return request('/transactions', { method: 'POST', body: transaction })
 }

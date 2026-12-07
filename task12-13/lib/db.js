@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import Database from 'better-sqlite3'
 
@@ -28,7 +29,7 @@ const DEFAULT_CATEGORIES = [
 ]
 
 function resolveDatabaseFile() {
-  const directory = path.join(process.cwd(), 'data')
+  const directory = process.env.VERCEL ? os.tmpdir() : path.join(process.cwd(), 'data')
   fs.mkdirSync(directory, { recursive: true })
   return path.join(directory, DATABASE_FILE_NAME)
 }
