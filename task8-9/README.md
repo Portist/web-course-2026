@@ -37,3 +37,11 @@ src/
 ```js
 { id: 'status', label: 'Сначала активные', compare: (first, second) => Number(first.completed) - Number(second.completed) }
 ```
+
+## Тесты (лабораторная №14)
+
+```bash
+npm test
+```
+
+Тесты написаны на Vitest и лежат рядом с тестируемыми файлами (`*.test.js`). Юнит-тесты проверяют чистую логику модели: `filterTodos`, `sortTodos` и функции работы с задачами из `todo.js`. Подробности — в `task14/README.md`.
