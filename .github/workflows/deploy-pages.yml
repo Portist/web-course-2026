@@ -2,7 +2,7 @@ name: Deploy labs to GitHub Pages
 
 on:
   push:
-    branches: [main, task8]
+    branches: [main, task8, task12]
   workflow_dispatch:
 
 permissions:
@@ -18,11 +18,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout task9 (main)
+      - name: Checkout main
         uses: actions/checkout@v5
         with:
           ref: main
-          path: task9-src
+          path: main-src
 
       - name: Checkout task8
         uses: actions/checkout@v5
@@ -30,28 +30,67 @@ jobs:
           ref: task8
           path: task8-src
 
+      - name: Checkout task12
+        uses: actions/checkout@v5
+        with:
+          ref: task12
+          path: task12-src
+
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
           node-version: 22
 
       - name: Build task9
-        working-directory: task9-src/task8-9
+        working-directory: main-src/task8-9
         run: |
           npm ci
-          npx vite build --base=./ --outDir ../../site/task9
+          npx vite build --base=./ --outDir "$GITHUB_WORKSPACE/site/task9"
 
       - name: Build task8
         working-directory: task8-src/task8-9
         run: |
           npm ci
-          npx vite build --base=./ --outDir ../../site/task8
+          npx vite build --base=./ --outDir "$GITHUB_WORKSPACE/site/task8"
 
       - name: Copy Zen-Money client
         run: |
           mkdir -p site/task10-11
-          cp -r task9-src/task10-11/client/. site/task10-11/
+          cp -r main-src/task10-11/client/. site/task10-11/
           rm -f site/task10-11/package.json site/task10-11/package-lock.json
+
+      - name: Build Zen-Money Next.js (task12 and task13)
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          LOCAL_API_URL: http://localhost:3000/api
+        run: |
+          build_next() {
+            project="$GITHUB_WORKSPACE/$1/task12-13"
+            target="$2"
+            cd "$project"
+            npm ci
+            rm -rf app/api
+            sed -i "s#const API_URL = '/api'#const API_URL = '$LOCAL_API_URL'#" lib/client/api.js
+            printf "export default { output: 'export', basePath: '/%s/%s', trailingSlash: true }\n" "$REPO_NAME" "$target" > next.config.mjs
+            if [ -d "app/transaction/[id]" ]; then
+              cat > "app/transaction/[id]/layout.js" <<'JS'
+          export const metadata = { title: 'Операция' }
+
+          export function generateStaticParams() {
+            return Array.from({ length: 100 }, (_, index) => ({ id: String(index + 1) }))
+          }
+
+          export default function TransactionLayout({ children }) {
+            return children
+          }
+          JS
+            fi
+            npx next build
+            mkdir -p "$GITHUB_WORKSPACE/site/$target"
+            cp -r out/. "$GITHUB_WORKSPACE/site/$target/"
+          }
+          build_next task12-src task12
+          build_next main-src task13
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
